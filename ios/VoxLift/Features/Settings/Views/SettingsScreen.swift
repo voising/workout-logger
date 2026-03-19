@@ -27,8 +27,10 @@ struct SettingsScreen: View {
                             Button("Enable") {
                                 Task { _ = await speechService.requestAuthorization() }
                             }
+                            .accessibilityHint("Requests microphone and speech recognition permission")
                         }
                     }
+                    .accessibilityElement(children: .combine)
 
                     if !speechService.isAuthorized {
                         Text("Voice input requires microphone and speech recognition permission.")
@@ -45,6 +47,8 @@ struct SettingsScreen: View {
                             .foregroundStyle(storeKitManager.isPro ? Color.brandPrimary : Color.textSecondary)
                             .fontWeight(.medium)
                     }
+                    .accessibilityElement(children: .combine)
+                    .accessibilityLabel("Subscription status: \(storeKitManager.isPro ? "Pro" : "Free")")
 
                     if !storeKitManager.isPro {
                         NavigationLink("Upgrade to Pro") {

@@ -38,6 +38,8 @@ struct HistoryScreen: View {
                         Image(systemName: "line.3.horizontal.decrease.circle")
                             .foregroundStyle(viewModel.selectedMuscleGroup != nil ? Color.brandPrimary : Color.textSecondary)
                     }
+                    .accessibilityLabel(viewModel.selectedMuscleGroup != nil ? "Filter: \(viewModel.selectedMuscleGroup!.capitalized)" : "Filter by muscle group")
+                    .accessibilityHint("Opens muscle group filter menu")
                 }
             }
         }
@@ -66,6 +68,7 @@ struct HistoryScreen: View {
                                         onTap: {}
                                     )
                                     .opacity(0.5)
+                                    .accessibilityHint("Requires Pro subscription. Double tap to view upgrade options")
                                 }
                                 .buttonStyle(.plain)
                             } else {

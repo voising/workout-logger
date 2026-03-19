@@ -54,6 +54,7 @@ struct ExerciseCard: View {
                         .font(AppFont.bodyDefault)
                         .foregroundStyle(Color.textTertiary)
                         .rotationEffect(.degrees(isExpanded ? 0 : 0))
+                        .accessibilityHidden(true)
                 }
 
                 // Set chips (when expanded or always if few)
@@ -72,6 +73,19 @@ struct ExerciseCard: View {
             onTap()
         }
         .pressEffect()
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel(exerciseAccessibilityLabel)
+        .accessibilityHint(isExpanded ? "Double tap to collapse sets" : "Double tap to expand sets")
+        .accessibilityAddTraits(.isButton)
+    }
+
+    private var exerciseAccessibilityLabel: String {
+        var parts = [name, "\(totalReps) reps"]
+        if let volume = totalVolume, volume > 0 {
+            parts.append(String(format: "%.0f kg total volume", volume))
+        }
+        parts.append("\(sets.count) sets")
+        return parts.joined(separator: ", ")
     }
 }
 
@@ -147,6 +161,7 @@ struct SessionSummaryCard: View {
                 Image(systemName: AppIcon.chevronRight)
                     .font(AppFont.caption)
                     .foregroundStyle(Color.textTertiary)
+                    .accessibilityHidden(true)
             }
         }
         .onTapGesture {
@@ -154,6 +169,24 @@ struct SessionSummaryCard: View {
             onTap()
         }
         .pressEffect()
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel(sessionAccessibilityLabel)
+        .accessibilityHint("Double tap to view session details")
+        .accessibilityAddTraits(.isButton)
+    }
+
+    private var sessionAccessibilityLabel: String {
+        let formatter = DateFormatter()
+        formatter.dateStyle = .medium
+        var parts = [formatter.string(from: date)]
+        if let muscleGroup {
+            parts.append(muscleGroup)
+        }
+        parts.append("\(exerciseCount) exercises, \(totalSets) sets")
+        if let duration {
+            parts.append(formatDuration(duration))
+        }
+        return parts.joined(separator: ", ")
     }
 
     private func formatDuration(_ interval: TimeInterval) -> String {

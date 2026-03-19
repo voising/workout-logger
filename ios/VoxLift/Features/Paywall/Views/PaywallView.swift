@@ -16,6 +16,7 @@ struct PaywallView: View {
                     Image(systemName: AppIcon.flame)
                         .font(.system(size: 48, weight: .light))
                         .foregroundStyle(Color.brandPrimary)
+                        .accessibilityHidden(true)
 
                     Text("Unlock Full History")
                         .font(AppFont.title1)

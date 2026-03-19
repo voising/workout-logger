@@ -2,12 +2,14 @@ import SwiftUI
 
 enum AppTab: String, CaseIterable {
     case home
+    case stats
     case history
     case settings
 
     var title: String {
         switch self {
         case .home: "Workout"
+        case .stats: "Stats"
         case .history: "History"
         case .settings: "Settings"
         }
@@ -16,6 +18,7 @@ enum AppTab: String, CaseIterable {
     var icon: String {
         switch self {
         case .home: AppIcon.dumbbell
+        case .stats: "chart.bar.fill"
         case .history: AppIcon.history
         case .settings: AppIcon.settings
         }

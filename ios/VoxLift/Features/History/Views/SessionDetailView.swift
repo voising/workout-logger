@@ -19,6 +19,7 @@ struct SessionDetailView: View {
                             Text(formatDuration(duration))
                                 .font(AppFont.statSmall)
                                 .foregroundStyle(Color.textSecondary)
+                                .accessibilityLabel("Duration: \(formatDuration(duration))")
                         }
                     }
 

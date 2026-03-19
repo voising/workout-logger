@@ -15,6 +15,7 @@ struct OnboardingView: View {
                 Image(systemName: AppIcon.mic)
                     .font(.system(size: 72, weight: .light))
                     .foregroundStyle(Color.brandPrimary)
+                    .accessibilityHidden(true)
 
                 VStack(spacing: Spacing.md) {
                     Text("Log Workouts\nWith Your Voice")
@@ -81,6 +82,7 @@ struct OnboardingView: View {
                 Image(systemName: AppIcon.waveform)
                     .font(.system(size: 72, weight: .light))
                     .foregroundStyle(Color.brandPrimary)
+                    .accessibilityHidden(true)
 
                 VStack(spacing: Spacing.md) {
                     Text("Enable Microphone")
@@ -128,6 +130,7 @@ private struct OnboardingStep: View {
                 .font(.system(size: 28, weight: .medium))
                 .foregroundStyle(Color.brandPrimary)
                 .frame(width: 48, height: 48)
+                .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(title)
@@ -141,5 +144,6 @@ private struct OnboardingStep: View {
 
             Spacer()
         }
+        .accessibilityElement(children: .combine)
     }
 }

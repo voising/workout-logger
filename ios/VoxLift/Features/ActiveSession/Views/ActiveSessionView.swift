@@ -31,6 +31,7 @@ struct ActiveSessionView: View {
                     MicButton(state: .idle) {
                         viewModel.showVoiceInput = true
                     }
+                    .accessibilityLabel("Start voice input")
                     Spacer()
                 }
                 .padding(.bottom, Spacing.xl)
@@ -45,6 +46,7 @@ struct ActiveSessionView: View {
                 }
                 .foregroundStyle(Color.error)
                 .fontWeight(.semibold)
+                .accessibilityLabel("End workout")
             }
         }
         .confirmationDialog("End this workout?", isPresented: $viewModel.showEndConfirmation) {
@@ -100,6 +102,8 @@ struct ActiveSessionView: View {
                 .font(AppFont.caption)
                 .foregroundStyle(Color.textSecondary)
         }
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("\(value) \(label)")
     }
 
     // MARK: - Exercise List
@@ -131,7 +135,10 @@ struct ActiveSessionView: View {
                         isExpanded: viewModel.isExpanded(exercise.id),
                         onTap: { viewModel.toggleExpanded(exercise.id) }
                     )
+                    .transition(.chipAppear)
+                    .animation(.spring, value: exercise.sets.count)
                 }
+                .animation(.spring, value: session.exercises.count)
             }
         }
     }

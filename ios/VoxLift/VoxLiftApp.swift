@@ -37,6 +37,8 @@ struct VoxLiftApp: App {
                     AppTabView(selection: $selectedTab) {
                         HomeScreen()
                             .tag(AppTab.home)
+                        StatsScreen()
+                            .tag(AppTab.stats)
                         HistoryScreen()
                             .tag(AppTab.history)
                         SettingsScreen()

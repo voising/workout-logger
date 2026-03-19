@@ -2,7 +2,10 @@ import SwiftUI
 
 struct HomeScreen: View {
     @Environment(SessionManager.self) private var sessionManager
+    @Environment(SpeechService.self) private var speechService
     @State private var showVoiceInput = false
+    @State private var showErrorToast = false
+    @State private var errorToastMessage = ""
 
     var body: some View {
         NavigationStack {
@@ -14,6 +17,26 @@ struct HomeScreen: View {
                 }
             }
             .navigationTitle("VoxLift")
+            .toast(isPresented: $showErrorToast, message: errorToastMessage, style: .error, duration: 4)
+            .onChange(of: speechServiceErrorMessage) { _, newValue in
+                if let message = newValue {
+                    errorToastMessage = message
+                    showErrorToast = true
+                    AppHaptic.error()
+                }
+            }
+        }
+    }
+
+    /// Extracts an actionable error message from the speech service status, if any.
+    private var speechServiceErrorMessage: String? {
+        switch speechService.status {
+        case .error(let message):
+            return message
+        case .denied:
+            return "Microphone access denied. Open Settings to enable it."
+        default:
+            return nil
         }
     }
 
@@ -34,6 +57,7 @@ struct HomeScreen: View {
                         .font(AppFont.bodyDefault)
                         .foregroundStyle(Color.textSecondary)
                         .multilineTextAlignment(.center)
+                        .accessibilityHidden(true)
                 }
                 .padding(.top, Spacing.xxxl)
 

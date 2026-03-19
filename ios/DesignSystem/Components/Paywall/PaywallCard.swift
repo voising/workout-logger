@@ -39,6 +39,7 @@ struct PaywallCard: View {
                         Image(systemName: AppIcon.checkmark)
                             .font(AppFont.caption)
                             .foregroundStyle(Color.success)
+                            .accessibilityHidden(true)
                         Text(feature)
                             .font(AppFont.bodyDefault)
                             .foregroundStyle(Color.textSecondary)
@@ -56,6 +57,8 @@ struct PaywallCard: View {
                 .stroke(isRecommended ? Color.brandPrimary : Color.clear, lineWidth: 2)
         )
         .appShadow(isRecommended ? .medium : .small)
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel("\(planName) plan, \(price) \(period)" + (isRecommended ? ", best value" : ""))
     }
 }
 
